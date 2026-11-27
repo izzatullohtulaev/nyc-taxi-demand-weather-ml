@@ -69,14 +69,12 @@ for col in weather_cols:
 df = df.drop(columns=weather_cols)
 
 #showing the difference before dropping the rows that include empty cells
-print(f"Dataset shape before dropping the empty values: {df.shape}")
-df_clean = df.dropna().reset_index(drop=True)
-print(f"Dataset shape after dropping: {df_clean.shape}")
+# print(f"Dataset shape before dropping the empty values: {df.shape}")
+# df_clean = df.dropna().reset_index(drop=True)
+# print(f"Dataset shape after dropping: {df_clean.shape}")
 
 #saving the final file
-output_path = "data/processed/nyc_taxi_weather_aug2026.csv"
-# df_clean.to_csv(output_path, index=False)
-print(f"Saved!\nFirst 3 rows:\n{df_clean.head(3)}")
-
-
+# output_path = "data/processed/nyc_taxi_weather_aug2026.csv"
+# # df_clean.to_csv(output_path, index=False)
+# print(f"Saved!\nFirst 3 rows:\n{df_clean.head(3)}")
 
