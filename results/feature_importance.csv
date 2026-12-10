@@ -1,0 +1,14 @@
+Feature,Gain_Importance
+demand_lag_168,0.5456
+demand_lag_1,0.2471
+demand_lag_24,0.0967
+hour,0.0409
+demand_lag_2,0.0216
+day_of_week,0.0172
+is_weekend,0.0087
+precipitation_lag_1,0.0045
+month,0.0039
+temperature_2m_lag_1,0.0037
+wind_speed_10m_lag_1,0.0036
+weather_code_lag_1,0.0033
+relative_humidity_2m_lag_1,0.0031
