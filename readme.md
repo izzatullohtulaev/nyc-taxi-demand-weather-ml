@@ -12,40 +12,40 @@
 
 ## 🚦 Project Progress & Roadmap
 
-### ✅ Stage 1: Research Design & Setup *(Completed)*
+### ✅ Stage 1: Research Design & Setup
 - [x] Defined research question, hypothesis, and evaluation metrics (`MAE`, `RMSE`, $R^2$).
 - [x] Established project directory structure (`data/raw`, `data/processed`, `src`, `notebooks`, `figures`, `results`).
 - [x] Designed anti-leakage lag strategy (1-hour shifted weather features).
 
-### ✅ Stage 2: Data Collection & Preprocessing *(Completed — Prototype Scale)*
+### ✅ Stage 2: Data Collection & Preprocessing
 - [x] Inspected raw NYC TLC Yellow Taxi Parquet data (3.3M+ monthly records) and resolved timestamp anomalies.
 - [x] Aggregated raw pickups into exact hourly counts (`744` hours for August 2026).
 - [x] Retrieved matching hourly weather data (`temperature_2m`, `relative_humidity_2m`, `precipitation`, `wind_speed_10m`, `weather_code`) via the Open-Meteo Historical API (`America/New_York` timezone).
 - [x] Engineered calendar features (`hour`, `day_of_week`, `is_weekend`), demand lags (`1h`, `2h`, `24h`, `168h`), and 1-hour weather lags.
 - [x] Exported clean, leakage-free prototype dataset (`577` rows) to `data/processed/`.
 
-### 🔄 Stage 3: Exploratory Data Analysis (EDA) & Sanity Checks *(Current Stage)*
+### 🔄 Stage 3: Exploratory Data Analysis (EDA) & Sanity Checks
 - [ ] Verify final processed CSV columns and confirm zero missing values or concurrent weather leakage.
 - [ ] Visualize hourly taxi demand cycles (rush hours vs. overnight lows, weekdays vs. weekends).
 - [ ] Analyze demand distributions during rainy hours (`precipitation_lag_1 > 0`) vs. dry hours.
 
-### ⏳ Stage 4: Prototype Modeling (Model A vs. Model B) *(Upcoming)*
+### ⏳ Stage 4: Prototype Modeling (Model A vs. Model B)
 - [ ] Perform chronological Train/Test split (no random shuffling).
 - [ ] Train **Model A (Baseline — No Weather)** using only calendar and historical demand lag features.
 - [ ] Train **Model B (Weather-Augmented)** adding 1-hour lagged weather features.
 - [ ] Compare **Linear Regression**, **Random Forest**, and **XGBoost** across `MAE`, `RMSE`, and $R^2$.
 
-### ⏳ Stage 5: Data Scaling (Multi-Month Dataset) *(Upcoming)*
+### ⏳ Stage 5: Data Scaling (Multi-Month Dataset)
 - [ ] Scale the verified preprocessing pipeline from 1 month (August prototype) to **6–12 full months** of NYC TLC and Open-Meteo data to capture seasonal weather variation (summer heat vs. winter snow/rain).
 
-### ⏳ Stage 6: Error & Regime Analysis *(Upcoming)*
+### ⏳ Stage 6: Error & Regime Analysis 
 - [ ] Evaluate model performance across specific conditions:
   - Rainy vs. dry hours
   - Rush hours vs. non-rush hours
   - Weekdays vs. weekends
 - [ ] Extract feature importance scores to identify which weather variables contribute most.
 
-### ⏳ Stage 7: Paper Writing & Reproducibility *(Upcoming)*
+### ⏳ Stage 7: Paper Writing & Reproducibility
 - [ ] Document methodology, limitations (Yellow Taxi scope, 1-hour lag vs. live forecasts), and statistical comparisons.
 - [ ] Finalize clean scripts, figures, and repository documentation for peer review.
 
